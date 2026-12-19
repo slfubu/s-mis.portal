@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data: https://lh3.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>S-MIS Portal</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <link rel="stylesheet" href="./assets/css/styles.css?v=20261219-c1">
+</head>
+<body class="session-checking">
+    <div id="sessionLoading" role="status" aria-live="polite">กำลังตรวจสอบการเข้าสู่ระบบ…</div>
+    <noscript><style>body.session-checking #sessionLoading {display:none}</style><p style="padding:1rem">กรุณาเปิดใช้งาน JavaScript เพื่อเข้าสู่ S-MIS PORTAL</p></noscript>
+
+    
+    <div id="login-section">
+        <section class="login-main-panel" aria-label="เข้าสู่ระบบ">
+            <div class="login-modern-box">
+                <div class="login-brand">
+                    <div class="login-logo">
+                        <img src="https://lh3.googleusercontent.com/d/1WvN_Rl-zM1biWLeOAy2gNeUKioySA3fW" alt="ตรามหาวิทยาลัยอุบลราชธานี">
+                    </div>
+                    <div class="login-brand-text">
+                        <div class="login-title">S-MIS PORTAL</div>
+                        <div class="login-title-line"></div>
+                        <div class="login-subtitle">ระบบบูรณาการสารสนเทศแบบรวมศูนย์ งานสวัสดิการนักศึกษา<br>กองพัฒนานักศึกษา มหาวิทยาลัยอุบลราชธานี</div>
+                    </div>
+                </div>
+
+                <div class="auth-method-title">เลือกวิธียืนยันตัวตน</div>
+                <div class="auth-method-switch" role="tablist" aria-label="วิธียืนยันตัวตน">
+                    <button type="button" id="authPasswordBtn" class="auth-method-btn active" role="tab" aria-selected="true">
+                        <i class="fas fa-key"></i> ยืนยันตัวตนผ่านรหัสผ่าน
+                    </button>
+                    <button type="button" id="authThaIDBtn" class="auth-method-btn" role="tab" aria-selected="false">
+                        <img src="https://lh3.googleusercontent.com/d/1q3ACvuNOID3gHvz8Jnvf-dRog3rHI5JG" alt="ThaID Logo" class="thaid-inline-logo">ยืนยันตัวตนผ่าน ThaID
+                    </button>
+                </div>
+
+                <div id="authPasswordPane" class="auth-pane active" role="tabpanel">
+                    <form id="loginForm">
+                        <div class="input-group-modern">
+                            <i class="far fa-user input-icon"></i>
+                            <input type="text" id="username" aria-label="รหัสผู้ใช้งาน / Username" maxlength="256" class="input-modern" placeholder="รหัสผู้ใช้งาน / Username" required autocomplete="username">
+                        </div>
+
+                        <div class="input-group-modern">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" aria-label="รหัสผ่าน / Password" maxlength="1024" class="input-modern" placeholder="รหัสผ่าน / Password" required autocomplete="current-password">
+                            <i class="far fa-eye password-toggle-icon" id="togglePassword" role="button" tabindex="0" aria-pressed="false" aria-label="แสดงหรือซ่อนรหัสผ่าน"></i>
+                        </div>
+
+                        <button type="submit" class="btn-modern" id="loginBtn">
+                            เข้าสู่ระบบ <i class="fas fa-sign-in-alt ms-2"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div id="authThaIDPane" class="auth-pane" role="tabpanel">
+                    <div class="thaid-card">
+                        <div class="thaid-icon thaid-icon-logo"><img src="https://lh3.googleusercontent.com/d/1q3ACvuNOID3gHvz8Jnvf-dRog3rHI5JG" alt="ThaID Logo" class="thaid-card-logo"></div>
+                        <div class="thaid-name">เข้าสู่ระบบด้วย ThaID</div>
+                        <p class="thaid-desc">ระบบยืนยันตัวตนผ่าน ThaID อยู่ระหว่างเตรียมความพร้อม ขณะนี้ระบบยังไม่เปิดให้ใช้งานในส่วนนี้ หากเปิดใช้งานเมื่อใดจะประกาศให้ทราบอีกครั้ง</p>
+                    </div>
+                    <button type="button" class="btn-thaid" id="thaidLoginBtn">
+                        <img src="https://lh3.googleusercontent.com/d/1q3ACvuNOID3gHvz8Jnvf-dRog3rHI5JG" alt="ThaID Logo" class="thaid-inline-logo">ยืนยันตัวตนด้วย ThaID
+                    </button>
+                </div>
+
+                <div class="login-help-row">
+                    <a href="#" id="forgotPasswordLink">ลืมรหัสผ่าน</a>
+                    <a href="#" id="loginGuideLink">คำแนะนำการใช้งาน</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-info-panel" aria-label="ข้อมูลระบบ">
+            <div class="login-info-content">
+                <h1 class="login-info-title">ระบบพิสูจน์และยืนยันตัวตน S-MIS PORTAL</h1>
+                <div class="login-info-text">
+                    <div class="login-info-item">
+                        <strong>1. ระบบบูรณาการสารสนเทศแบบรวมศูนย์</strong>
+                        S-MIS PORTAL "รวมเมนูหรือแอปพลิเคชันไว้ที่เดียว" One-Stop Service รองรับการเข้าสู่ระบบครั้งเดียวเพื่อใช้งานระบบภายในที่ได้รับสิทธิ์ ลดขั้นตอนการยืนยันตัวตนและเพิ่มความปลอดภัยในการใช้งาน
+                    </div>
+                    <div class="login-info-item">
+                        <strong>2. เลือกวิธียืนยันตัวตน</strong>
+                        การให้บริการยืนยันตัวบุคคล (Authentication) ในรูปแบบ Single Sign-On ผู้ใช้งานสามารถเลือกเข้าสู่ระบบด้วยรหัสผู้ใช้งานและรหัสผ่าน หรือเลือก ThaID แอปพลิเคชันพิสูจน์และยืนยันตัวตนดิจิทัล (Digital ID) พัฒนาโดย สำนักบริหารการทะเบียน กรมการปกครอง กระทรวงมหาดไทย 
+                    </div>
+                    <div class="login-info-item">
+                        <strong>3. พบปัญหาการใช้งาน / สอบถามเพิ่มเติม</strong>
+                        ฝ่ายพัฒนาระบบ โทร. 062-474-0508 หรือ 062-474-0507<br>
+                        งานเครือข่าย KTP Contact Center โทรศัพท์. 0507 , 0508 หรือ 8084<br>
+                        Email. slfubusupport@gmail.com
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-legal">
+                “การเข้าใช้งานระบบด้วย Username และ Password ของท่านถือว่าเป็นการลงลายมือชื่อทางอิเล็กทรอนิกส์ ตามมาตรา 9 ของ พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 ”
+            </div>
+        </section>
+    </div>
+
+    
+    <div id="portal-section">
+        <header class="portal-header">
+            <div class="header-decor"></div>
+            <img src="https://lh3.googleusercontent.com/d/1WvN_Rl-zM1biWLeOAy2gNeUKioySA3fW" class="header-watermark" alt="Watermark">
+
+            <div class="header-content container-fluid">
+                <div class="d-flex align-items-center portal-brand">
+                    <img src="https://lh3.googleusercontent.com/d/1WvN_Rl-zM1biWLeOAy2gNeUKioySA3fW" alt="Logo" height="70" class="me-3" style="filter: drop-shadow(0 2px 2px rgba(95,71,0,0.18));">
+                    <div class="portal-brand-text" style="line-height: 1.1;"> 
+                        <h5 class="mb-0 fw-bold" style="letter-spacing: 0.5px; font-size: 1.2rem;">ระบบบูรณาการสารสนเทศแบบรวมศูนย์</h5>
+                        <p class="mb-0" style="font-size: 0.9rem; opacity: 0.9;">งานสวัสดิการนักศึกษา กองพัฒนานักศึกษา มหาวิทยาลัยอุบลราชธานี</p>
+                    </div>
+                </div>
+                
+                <div class="portal-account text-end">
+                    <button type="button" id="logoutBtn" class="badge bg-white text-primary rounded-pill px-3 py-1 shadow-sm portal-logout" style="font-size: 0.75rem; cursor: pointer; color:#8a6500 !important;">
+                        <i class="fas fa-sign-out-alt"></i> <span id="displayUserName">ออกจากระบบ</span>
+                    </button>
+                    <div id="datetime" class="mt-1" style="font-size: 0.75rem; opacity: 0.9; color:#6f5400;"></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="nav-bar sticky-top">
+            <div class="container-fluid d-flex align-items-center px-2 px-lg-4">
+                <button class="back-btn" id="btnBack">
+                    <i class="fas fa-chevron-left me-1"></i> ย้อนกลับ
+                </button>
+                <span id="pageTitle" class="fw-bold text-dark" style="font-size: 1.05rem;">
+                    <i class="fas fa-th-large text-primary me-2"></i> Applications
+                </span>
+            </div>
+        </div>
+
+        <div class="container-fluid px-2 px-lg-3 pb-5 flex-grow-1 portal-app-area">
+            <div id="page-home" class="page-section active">
+                <section class="portal-menu-group" data-menu-group="A">
+                    <div class="menu-group-heading">
+                        <div class="menu-group-code">A</div>
+                        <div class="menu-group-title">เมนูงานเกี่ยวกับระบบทำงานระหว่างเรียน มหาวิทยาลัยอุบลราชธานี</div>
+                    </div>
+
+                    <div class="menu-group-grid">
+                        <div class="col-lg-6 menu-permission-item" data-menu-code="A1">
+                            <a title="A1 ระบบทำงานระหว่างเรียน (ทำรายการอนุมัติในระบบ) — ระบบบริหารจัดการสำหรับบันทึกและจัดการข้อมูลจ้างงาน" href="#" target="_blank" rel="noopener noreferrer" class="slim-card type-job">
+                                <div class="icon-box menu-icon-work" aria-hidden="true">
+                                    <i class="fas fa-briefcase menu-icon-primary"></i>
+                                    <span class="menu-icon-accent"><i class="fas fa-clock"></i></span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">A1 ระบบทำงานระหว่างเรียน (ทำรายการอนุมัติในระบบ)</div>
+                                    <div class="card-desc">ระบบบริหารจัดการสำหรับบันทึกและจัดการข้อมูลจ้างงาน</div>
+                                </div>
+                                <i class="fas fa-external-link-alt arrow-icon"></i>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-6 menu-permission-item" data-menu-code="A2">
+                            <a title="A2 ระบบบันทึกข้อความเบิกจ่าย (สร้างบันทึกข้อความ) — สร้างบันทึกข้อความและเอกสารเบิกจ่าย โดยรองรับ Single Sign-On จาก S-MIS PORTAL" href="#"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="slim-card type-job"
+                              >
+                                <div class="icon-box menu-icon-finance" aria-hidden="true">
+                                    <i class="fas fa-file-invoice-dollar menu-icon-primary"></i>
+                                    <span class="menu-icon-accent"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">A2 ระบบบันทึกข้อความเบิกจ่าย (สร้างบันทึกข้อความ)</div>
+                                    <div class="card-desc">สร้างบันทึกข้อความและเอกสารเบิกจ่าย โดยรองรับ Single Sign-On จาก S-MIS PORTAL</div>
+                                </div>
+                                <i class="fas fa-external-link-alt arrow-icon"></i>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-6 menu-permission-item" data-menu-code="A3">
+                            <a title="A3 ระบบส่งอีเมลแบบรวมกลุ่ม รายชื่อทำงานระหว่างเรียน — ระบบส่งอีเมลแจ้งเตือนนักศึกษา / หน่วยงาน แจ้งเวียนโดยระบบ" href="#"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="slim-card type-job"
+                              >
+                                <div class="icon-box menu-icon-mail" aria-hidden="true">
+                                    <i class="fas fa-envelope menu-icon-primary"></i>
+                                    <span class="menu-icon-accent"><i class="fas fa-paper-plane"></i></span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">A3 ระบบส่งอีเมลแบบรวมกลุ่ม รายชื่อทำงานระหว่างเรียน</div>
+                                    <div class="card-desc">ระบบส่งอีเมลแจ้งเตือนนักศึกษา / หน่วยงาน แจ้งเวียนโดยระบบ</div>
+                                </div>
+                                <i class="fas fa-external-link-alt arrow-icon"></i>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-6 menu-permission-item" data-menu-code="A4">
+                            <a title="A4 ระบบรับสมัครนักศึกษาทำงานระหว่างเรียน — สำหรับนักศึกษากรอกข้อมูลการสมัครทำงานระหว่างเรียน" href="#"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="slim-card type-job"
+                              >
+                                <div class="icon-box menu-icon-apply" aria-hidden="true">
+                                    <i class="fas fa-clipboard-list menu-icon-primary"></i>
+                                    <span class="menu-icon-accent"><i class="fas fa-user-plus"></i></span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">A4 ระบบรับสมัครนักศึกษาทำงานระหว่างเรียน</div>
+                                    <div class="card-desc">สำหรับนักศึกษากรอกข้อมูลการสมัครทำงานระหว่างเรียน</div>
+                                </div>
+                                <i class="fas fa-external-link-alt arrow-icon"></i>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-6 menu-permission-item" data-menu-code="A5">
+                            <a title="A5 ระบบบริหารจัดการรับสมัครทำงานระหว่างเรียน — ระบบบริหารจัดการการรับสมัครนักศึกษาทำงานระหว่างเรียน ปีงบ 2570" href="#"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="slim-card type-job"
+                              >
+                                <div class="icon-box menu-icon-admin" aria-hidden="true">
+                                    <i class="fas fa-users-gear menu-icon-primary"></i>
+                                    <span class="menu-icon-accent"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">A5 ระบบบริหารจัดการรับสมัครทำงานระหว่างเรียน</div>
+                                    <div class="card-desc">ระบบบริหารจัดการการรับสมัครนักศึกษาทำงานระหว่างเรียน ปีงบ 2570</div>
+                                </div>
+                                <i class="fas fa-external-link-alt arrow-icon"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="portal-menu-group" data-menu-group="B">
+                    <div class="menu-group-heading">
+                        <div class="menu-group-code">B</div>
+                        <div class="menu-group-title">เมนูเกี่ยวกับระบบทุนการศึกษาภายนอกมหาวิทยาลัย</div>
+                    </div>
+
+                    <div class="menu-group-grid">
+                        <div class="col-lg-6 menu-permission-item" data-menu-code="B1">
+                            <a title="B1 ระบบทุนการศึกษามูลนิธิทุนศึกษาสร้างฝัน — บริหารจัดการและบันทึกข้อมูลทุนมูลนิธิฯ" href="#"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="slim-card type-ext"
+                              >
+                                <div class="icon-box menu-icon-scholar" aria-hidden="true">
+                                    <i class="fas fa-graduation-cap menu-icon-primary"></i>
+                                    <span class="menu-icon-accent"><i class="fas fa-heart"></i></span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">B1 ระบบทุนการศึกษามูลนิธิทุนศึกษาสร้างฝัน</div>
+                                    <div class="card-desc">บริหารจัดการและบันทึกข้อมูลทุนมูลนิธิฯ</div>
+                                </div>
+                                <i class="fas fa-external-link-alt arrow-icon"></i>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-6 menu-permission-item" data-menu-code="B2">
+                            <a title="B2 ระบบฐานข้อมูลทุนเยียวยา จังหวัดชายแดนภาคใต้ — ตรวจสอบและเก็บประวัตินักศึกษาทุนเยียวยา" href="#"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="slim-card type-ext"
+                              >
+                                <div class="icon-box menu-icon-relief" aria-hidden="true">
+                                    <i class="fas fa-database menu-icon-primary"></i>
+                                    <span class="menu-icon-accent"><i class="fas fa-location-dot"></i></span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">B2 ระบบฐานข้อมูลทุนเยียวยา จังหวัดชายแดนภาคใต้</div>
+                                    <div class="card-desc">ตรวจสอบและเก็บประวัตินักศึกษาทุนเยียวยา</div>
+                                </div>
+                                <i class="fas fa-external-link-alt arrow-icon"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="portal-menu-group" data-menu-group="C">
+                    <div class="menu-group-heading">
+                        <div class="menu-group-code">C</div>
+                        <div class="menu-group-title">เมนูเกี่ยวกับระบบทุนการศึกษาประเภทการดูแลติดตามทุนนักศึกษาต่อเนื่อง (คุณสิริกร)</div>
+                    </div>
+                    <div class="menu-group-grid">
+                        <div class="col-lg-6 menu-permission-item" data-menu-code="C1">
+                            <a title="C1 ระบบฐานข้อมูลชื่อทุนการศึกษา — ระบบฐานข้อมูลชื่อทุนการศึกษา พี่กุ้ง สิริกร" href="#" target="_blank" rel="noopener noreferrer" class="slim-card type-ext">
+                                <div class="icon-box menu-icon-continuing" aria-hidden="true">
+                                    <i class="fas fa-book menu-icon-primary"></i>
+                                    <span class="menu-icon-accent"><i class="fas fa-graduation-cap"></i></span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">C1 ระบบฐานข้อมูลชื่อทุนการศึกษา</div>
+                                    <div class="card-desc">ระบบฐานข้อมูลชื่อทุนการศึกษา พี่กุ้ง สิริกร</div>
+                                </div>
+                                <i class="fas fa-external-link-alt arrow-icon"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="noAuthorizedMenus" class="alert alert-light border mt-3 mb-0" style="display:none;">
+                    <i class="fas fa-lock me-2"></i>
+                    บัญชีนี้ยังไม่ได้รับสิทธิ์เข้าใช้งานเมนูใด กรุณาติดต่อผู้ดูแลระบบเพื่อกำหนดสิทธิ์ โทรศัพท์ 045-353000 ต่อ 1210 (เบอร์ภายใน 1210)
+                </div>
+            </div>
+        </div>
+
+        <footer class="contact-footer py-4 mt-auto">
+            <div class="container-fluid footer-inner">
+                <div class="row align-items-center g-0">
+                    <div class="col-md-4 border-md-end mb-4 mb-md-0 px-md-3 footer-col-first">
+                        <div class="d-flex align-items-start footer-brand">
+                            <img src="https://lh3.googleusercontent.com/d/1WvN_Rl-zM1biWLeOAy2gNeUKioySA3fW" alt="Logo" height="75" class="me-3 mt-1">
+                            <div>
+                                <h6 class="fw-bold mb-1 text-dark" style="font-size: 1rem;">งานสวัสดิการนักศึกษา กองพัฒนานักศึกษา</h6>
+                                <p class="text-muted mb-0" style="font-size: 0.85rem; line-height: 1.5;">
+                                    สำนักงานมหาวิทยาลัยอุบลราชธานี 1 ชั้น 2 เลขที่ 85 ถนนสถลมาร์ค <br>ตำบลเมืองศรีไค
+                                    อำเภอวารินชำราบ อุบลราชธานี 34190<br>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 border-md-end mb-4 mb-md-0 px-md-3 footer-col-middle">
+                        <div>
+                        <div class="d-flex align-items-center mb-3 footer-contact-item">
+                            <i class="far fa-envelope contact-icon me-3"></i>
+                            <div>
+                                <div class="text-dark fw-bold" style="font-size: 0.90rem;">อีเมล</div>
+                                <a href="mailto:slfubusupport@gmail.com" class="fw-bold text-decoration-none" style="color: #8a6500; font-size: 0.90rem;">
+                                    slfubusupport@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center footer-contact-item">
+                            <i class="fas fa-phone-alt contact-icon me-3"></i>
+                            <div>
+                                <div class="text-dark fw-bold" style="font-size: 0.8rem;">โทรศัพท์</div>
+                                <div class="fw-bold" style="color: #8a6500; font-size: 0.90rem;">
+                                    045-353000 ต่อ 1210 
+                                    <span class="text-muted fw-normal" style="font-size: 0.90rem;">(จันทร์ - ศุกร์ 8:30 - 16:30)</span>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 px-md-3 mt-4 mt-md-0 footer-col-last">
+                        <div class="d-flex align-items-center footer-person">
+                            <div class="dev-icon-box me-3"><i class="far fa-address-card"></i></div>
+                            <div>
+                                <div class="text-muted fw-normal mb-1" style="font-size: 0.8rem; letter-spacing: 0.5px;">พัฒนาระบบ</div>
+                                <div class="fw-bold text-dark" style="font-size: 0.90rem; margin-bottom: 2px;">KTP Support</div>
+                                <div style="font-size: 0.90rem; color: #666; line-height: 1.6;">
+                                    <a href="mailto:slfubusupport@gmail.com" class="text-decoration-none" style="color: #004aad;">
+                                        <i class="far fa-envelope me-1"></i> slfubusupport@gmail.com
+                                    </a><br>
+                                    <span><i class="fas fa-phone-alt me-1"></i> 062-474-0508 <span class="text-muted fw-normal" style="font-size: 0.90rem;">(8:30 - 20:00)</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <script src="./assets/js/modal.js?v=2.0"></script>
+    <script src="./assets/js/config.js?v=20261219-c1"></script>
+
+        <script src="./assets/js/login-ui.js?v=2.0"></script>
+    <script src="./assets/js/api.js?v=20261219-c1"></script>
+    <script src="./assets/js/permissions.js?v=2.0"></script>
+    <script src="./assets/js/session.js?v=2.0"></script>
+    <script src="./assets/js/auth.js?v=2.0"></script>
+    <script src="./assets/js/sso.js?v=20261219-c1"></script>
+    <script src="./assets/js/portal.js?v=20261219-c1"></script>
+
+</body>
+</html> 
